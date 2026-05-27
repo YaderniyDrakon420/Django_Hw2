@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблиця множення</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f4f7f6; margin: 0; }
+        table { border-collapse: collapse; background: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        th, td { border: 1px solid #e0e0e0; padding: 12px 18px; text-align: center; font-size: 16px; }
+        th { background-color: #4CAF50; color: white; font-weight: bold; }
+        td:first-child, tr:first-child td { background-color: #f9f9f9; font-weight: bold; color: #333; }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+
+    <table>
+        <tr>
+            <th>×</th>
+            {% for i in "1234567890"|make_list %}
+                <th>{{ forloop.counter }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for row in rows %}
+        <tr>
+            <td>{{ row }}</td> {% for col in cols %}
+                <td>{% widthratio row 1 col %}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
