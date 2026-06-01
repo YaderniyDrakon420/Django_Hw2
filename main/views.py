@@ -32,3 +32,17 @@ def deutsch(request):
 
 def español(request):
     return render(request, 'español.html')
+
+def form(request):
+    context = {}
+    if request.method == 'POST':
+        context = {
+            'first_name': request.POST.get('first_name'),
+            'last_name': request.POST.get('last_name'),
+            'age': request.POST.get('age'),
+            'email': request.POST.get('email'),
+            'gender': request.POST.get('gender'),
+            'address': request.POST.get('address'),
+            'subscribe': request.POST.get('subscribe')
+        }
+    return render(request, 'form.html', context)

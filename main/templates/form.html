@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Форма замовлення</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 450px;
+    }
+
+    .form-container,
+    .result-container {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        resize: none;
+        height: 70px;
+    }
+
+    .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .checkbox input {
+        width: auto;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #4a90e2;
+        color: white;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    button:hover {
+        background: #357bd8;
+    }
+
+    p {
+        margin: 10px 0;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="form-container">
+
+        <h2>Форма реєстрації</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Ім'я</label>
+            <input type="text" name="first_name" required>
+
+            <label>Прізвище</label>
+            <input type="text" name="last_name" required>
+
+            <label>Вік</label>
+            <input type="number" name="age" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Стать</label>
+            <select name="gender">
+                <option>Чоловіча</option>
+                <option>Жіноча</option>
+                <option>Інше</option>
+            </select>
+
+            <label>Адреса для доставки товару</label>
+            <textarea name="address" required></textarea>
+
+            <div class="checkbox">
+                <input type="checkbox" name="subscribe">
+
+                <span>
+                    Бажаєте підписатися на новини нашого інтернет-магазину?
+                </span>
+            </div>
+
+            <button type="submit">
+                Відправити
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if first_name %}
+
+    <div class="result-container">
+
+        <h2>Введені дані</h2>
+
+        <p><b>Ім'я:</b> {{ first_name }}</p>
+
+        <p><b>Прізвище:</b> {{ last_name }}</p>
+
+        <p><b>Вік:</b> {{ age }}</p>
+
+        <p><b>Email:</b> {{ email }}</p>
+
+        <p><b>Стать:</b> {{ gender }}</p>
+
+        <p><b>Адреса:</b> {{ address }}</p>
+
+        <p>
+            <b>Підписка:</b>
+
+            {% if subscribe %}
+                Так
+            {% else %}
+                Ні
+            {% endif %}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
